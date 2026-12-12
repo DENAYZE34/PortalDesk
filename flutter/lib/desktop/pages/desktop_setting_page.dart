@@ -32,10 +32,11 @@ const double _kTabWidth = 200;
 const double _kTabHeight = 42;
 const double _kCardFixedWidth = 540;
 const double _kCardLeftMargin = 15;
-const double _kContentHMargin = 15;
-const double _kContentHSubMargin = _kContentHMargin + 33;
-const double _kCheckBoxLeftMargin = 10;
-const double _kRadioLeftMargin = 10;
+// Windows: rows sit flush with the section title; sub-options indent 24.
+final double _kContentHMargin = kPortalWin ? 0 : 15;
+final double _kContentHSubMargin = kPortalWin ? 24 : _kContentHMargin + 33;
+final double _kCheckBoxLeftMargin = kPortalWin ? 0 : 10;
+final double _kRadioLeftMargin = kPortalWin ? 0 : 10;
 const double _kListViewBottomMargin = 15;
 const double _kTitleFontSize = 20;
 const double _kContentFontSize = 15;

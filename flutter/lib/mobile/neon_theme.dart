@@ -12,6 +12,9 @@ bool get kNeon =>
         defaultTargetPlatform == TargetPlatform.iOS ||
         defaultTargetPlatform == TargetPlatform.windows);
 
+/// Windows only: the desktop layer of the design system.
+bool get kPortalWin => kNeon && defaultTargetPlatform == TargetPlatform.windows;
+
 class Neon {
   static const Color bg = Glass.base;
   static const Color bar = Glass.base;

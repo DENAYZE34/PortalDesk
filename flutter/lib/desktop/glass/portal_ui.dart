@@ -21,8 +21,8 @@ class P {
   static const double pageGutter = 24;
   static const double contentMax = 1120;
   static const double settingsMax = 840;
-  // radii: control 10, tile 12, card 16
-  static const double rCtl = 10, rTile = 12, rCard = 16;
+  // radii: row/chip 10, button/input/tile 12, card 16
+  static const double rCtl = 10, rBtn = 12, rTile = 12, rCard = 16;
   static const double rPill = 99;
   // controls
   static const double hCtl = 36, hBtn = 40, hInput = 44, hIcon = 40, hIconSm = 32;
@@ -32,6 +32,8 @@ class P {
       color: Glass.text, fontSize: 32, height: 40 / 32, fontWeight: FontWeight.w500, letterSpacing: -0.4);
   static const TextStyle headline = TextStyle(
       color: Glass.text, fontSize: 24, height: 32 / 24, fontWeight: FontWeight.w500, letterSpacing: -0.2);
+  static const TextStyle subhead = TextStyle(
+      color: Glass.text, fontSize: 20, height: 28 / 20, fontWeight: FontWeight.w500);
   static const TextStyle title = TextStyle(
       color: Glass.text, fontSize: 16, height: 22 / 16, fontWeight: FontWeight.w500);
   static const TextStyle body = TextStyle(
@@ -287,6 +289,35 @@ class PortalSwitch extends StatelessWidget {
   }
 }
 
+/// Radio indicator for a list of option rows: 20 px ring, filled when selected.
+class PortalRadioMark extends StatelessWidget {
+  final bool selected;
+  final bool enabled;
+  const PortalRadioMark({super.key, required this.selected, this.enabled = true});
+
+  @override
+  Widget build(BuildContext context) {
+    final on = Glass.text.withOpacity(enabled ? 1 : 0.4);
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 140),
+      width: 20,
+      height: 20,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: selected ? on : Colors.transparent,
+        border: selected ? null : Border.all(color: Glass.soft.withOpacity(0.6), width: 1.5),
+      ),
+      child: selected
+          ? Container(
+              width: 8,
+              height: 8,
+              decoration: const BoxDecoration(shape: BoxShape.circle, color: Glass.base))
+          : null,
+    );
+  }
+}
+
 /// Mutually exclusive options as a row of chips.
 class PortalChoiceRow<T> extends StatelessWidget {
   final String? label;
@@ -343,10 +374,8 @@ class _Pill extends StatelessWidget {
           border: Border.all(color: selected ? Glass.text : Glass.edge(0.14)),
         ),
         child: Text(text,
-            style: P.caption.copyWith(
-                fontSize: 13,
-                color: selected ? Glass.base : Glass.soft,
-                fontWeight: FontWeight.w500)),
+            style: P.bodyStrong.copyWith(
+                color: selected ? Glass.base : Glass.soft)),
       ),
     );
   }
@@ -378,7 +407,7 @@ class PortalButton extends StatelessWidget {
         ? Glass.base
         : (!enabled ? Glass.muted : (destructive ? Glass.bad : Glass.text));
     final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(P.rCtl + 2),
+      borderRadius: BorderRadius.circular(P.rBtn),
       side: primary
           ? BorderSide.none
           : BorderSide(color: destructive && enabled ? Glass.bad.withOpacity(0.4) : Glass.edge()),
@@ -398,7 +427,7 @@ class PortalButton extends StatelessWidget {
                 PortalGlyph(icon, size: 18, color: fg),
                 const SizedBox(width: P.s8)
               ],
-              Text(label, style: P.bodyStrong.copyWith(color: fg, fontSize: large ? 15 : 14)),
+              Text(label, style: P.bodyStrong.copyWith(color: fg)),
             ]),
           ),
         ),
@@ -437,7 +466,7 @@ class PortalInput extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: P.s16),
       decoration: BoxDecoration(
         color: Glass.raised,
-        borderRadius: BorderRadius.circular(P.rCtl + 2),
+        borderRadius: BorderRadius.circular(P.rBtn),
         border: Border.all(color: Glass.edge(0.12)),
       ),
       child: Row(children: [
@@ -450,12 +479,12 @@ class PortalInput extends StatelessWidget {
             onSubmitted: onSubmitted,
             inputFormatters: formatters,
             cursorColor: Glass.accent,
-            style: style ?? P.body.copyWith(fontSize: 15),
+            style: style ?? P.body,
             decoration: InputDecoration(
               isCollapsed: true,
               border: InputBorder.none,
               hintText: hint,
-              hintStyle: P.body.copyWith(fontSize: 15, color: Glass.muted),
+              hintStyle: P.body.copyWith(color: Glass.muted),
             ),
           ),
         ),
@@ -519,7 +548,6 @@ class PortalTopNav extends StatelessWidget {
                   if (items.length <= 4 || i == index)
                   Text(items[i].label,
                       style: P.bodyStrong.copyWith(
-                          fontSize: 13,
                           color: i == index ? Glass.text : Glass.soft)),
                 ]),
               )),

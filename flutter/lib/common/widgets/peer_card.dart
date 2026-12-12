@@ -50,7 +50,7 @@ class _PeerCardState extends State<_PeerCard>
     with AutomaticKeepAliveClientMixin {
   var _menuPos = RelativeRect.fill;
   final double _cardRadius = 16;
-  final double _tileRadius = 5;
+  final double _tileRadius = kPortalWin ? 12 : 5;
   final double _borderWidth = 2;
 
   @override
@@ -156,7 +156,7 @@ class _PeerCardState extends State<_PeerCard>
         ? peer.hostname
         : '${peer.username}${peer.username.isNotEmpty && peer.hostname.isNotEmpty ? '@' : ''}${peer.hostname}';
     final greyStyle = TextStyle(
-        fontSize: 11,
+        fontSize: kPortalWin ? 12 : 11,
         color: Theme.of(context).textTheme.titleLarge?.color?.withOpacity(0.6));
     final showNote = _showNote(peer);
 
@@ -366,9 +366,11 @@ class _PeerCardState extends State<_PeerCard>
                                       waitDuration: const Duration(seconds: 1),
                                       child: Text(
                                         peer.note,
-                                        style: const TextStyle(
-                                            color: Colors.white38,
-                                            fontSize: 10),
+                                        style: TextStyle(
+                                            color: kPortalWin
+                                                ? Glass.muted
+                                                : Colors.white38,
+                                            fontSize: kPortalWin ? 12 : 10),
                                         textAlign: TextAlign.center,
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -1497,7 +1499,10 @@ Widget getOnline(double rightPadding, bool online) {
       child: Padding(
           padding: EdgeInsets.fromLTRB(0, 4, rightPadding, 4),
           child: CircleAvatar(
-              radius: 3, backgroundColor: online ? Colors.green : kColorWarn)));
+              radius: kPortalWin ? 4 : 3,
+              backgroundColor: kPortalWin
+                  ? (online ? Glass.ok : Glass.muted)
+                  : (online ? Colors.green : kColorWarn))));
 }
 
 Widget build_more(BuildContext context, {bool invert = false}) {

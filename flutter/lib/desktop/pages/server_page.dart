@@ -461,31 +461,29 @@ class _CmHeaderState extends State<_CmHeader>
     return Container(
       decoration: kNeon
           ? BoxDecoration(
-              borderRadius: BorderRadius.circular(18.0),
-              color: Colors.black.withOpacity(0.45),
-              border: Border.all(color: Colors.white.withOpacity(0.08)),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.black.withOpacity(0.55),
-                    blurRadius: 30,
-                    offset: const Offset(0, 14)),
-              ],
+              borderRadius: BorderRadius.circular(P.rCard),
+              color: Glass.surface,
+              border: Border.all(color: Glass.edge()),
             )
           : BoxDecoration(
         borderRadius: BorderRadius.circular(10.0),
         color: Glass.surface,
       ),
-      margin: EdgeInsets.symmetric(horizontal: 5.0, vertical: 10.0),
-      padding: EdgeInsets.only(
-        top: 10.0,
-        bottom: 10.0,
-        left: 10.0,
-        right: 5.0,
-      ),
+      margin: kNeon
+          ? const EdgeInsets.symmetric(horizontal: P.s8, vertical: P.s8)
+          : EdgeInsets.symmetric(horizontal: 5.0, vertical: 10.0),
+      padding: kNeon
+          ? const EdgeInsets.all(P.s16)
+          : EdgeInsets.only(
+              top: 10.0,
+              bottom: 10.0,
+              left: 10.0,
+              right: 5.0,
+            ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildClientAvatar().marginOnly(right: 10.0),
+          _buildClientAvatar().marginOnly(right: kNeon ? P.s12 : 10.0),
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
@@ -494,46 +492,52 @@ class _CmHeaderState extends State<_CmHeader>
                 FittedBox(
                     child: Text(
                   client.name,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w500,
-                    fontSize: 20,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  style: kNeon
+                      ? P.subhead.copyWith(overflow: TextOverflow.ellipsis)
+                      : TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 20,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                   maxLines: 1,
                 )),
                 FittedBox(
                   child: Text(
-                    "(${client.peerId})",
-                    style: TextStyle(color: Colors.white, fontSize: 14),
+                    kNeon ? client.peerId : "(${client.peerId})",
+                    style: kNeon
+                        ? P.body.copyWith(
+                            color: Glass.soft,
+                            fontFeatures: const [FontFeature.tabularFigures()])
+                        : TextStyle(color: Colors.white, fontSize: 14),
                   ),
                 ),
                 if (client.type_() == ClientType.terminal)
                   FittedBox(
                     child: Text(
                       translate("Terminal"),
-                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                      style: kNeon ? P.caption : TextStyle(color: Colors.white70, fontSize: 12),
                     ),
                   ),
                 if (client.type_() == ClientType.file)
                   FittedBox(
                     child: Text(
                       translate("Transfer file"),
-                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                      style: kNeon ? P.caption : TextStyle(color: Colors.white70, fontSize: 12),
                     ),
                   ),
                 if (client.type_() == ClientType.camera)
                   FittedBox(
                     child: Text(
                       translate("View camera"),
-                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                      style: kNeon ? P.caption : TextStyle(color: Colors.white70, fontSize: 12),
                     ),
                   ),
                 if (client.portForward.isNotEmpty)
                   FittedBox(
                     child: Text(
-                      "Port Forward: ${client.portForward}",
-                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                      "Проброс порта: ${client.portForward}",
+                      style: kNeon ? P.caption : TextStyle(color: Colors.white70, fontSize: 12),
                     ),
                   ),
                 SizedBox(height: 10.0),
@@ -593,8 +597,8 @@ class _CmHeaderState extends State<_CmHeader>
   Widget _buildClientAvatar() {
     return buildAvatarWidget(
           avatar: client.avatar,
-          size: 70,
-          borderRadius: 15,
+          size: kNeon ? 56 : 70,
+          borderRadius: kNeon ? P.rTile : 15,
           fallback: _buildInitialAvatar(),
         ) ??
         _buildInitialAvatar();
@@ -602,14 +606,14 @@ class _CmHeaderState extends State<_CmHeader>
 
   Widget _buildInitialAvatar() {
     return Container(
-      width: 70,
-      height: 70,
+      width: kNeon ? 56 : 70,
+      height: kNeon ? 56 : 70,
       alignment: Alignment.center,
       decoration: kNeon
           ? BoxDecoration(
               color: Glass.raised,
-              borderRadius: BorderRadius.circular(15.0),
-              
+              borderRadius: BorderRadius.circular(P.rTile),
+              border: Border.all(color: Glass.edge()),
             )
           : BoxDecoration(
         color: str2color(client.name),
@@ -619,8 +623,8 @@ class _CmHeaderState extends State<_CmHeader>
         client.name.isNotEmpty ? client.name[0] : '?',
         style: TextStyle(
           fontWeight: FontWeight.w500,
-          color: Colors.white,
-          fontSize: 55,
+          color: kNeon ? Glass.text : Colors.white,
+          fontSize: kNeon ? 24 : 55,
         ),
       ),
     );
@@ -642,7 +646,7 @@ class _PrivilegeBoardState extends State<_PrivilegeBoard> {
       Function(bool)? onTap, String tooltipText,
       {required bool canModify}) {
     return Tooltip(
-      message: "$tooltipText: ${enabled ? "ON" : "OFF"}",
+      message: "$tooltipText: ${enabled ? 'включено' : 'выключено'}",
       waitDuration: Duration.zero,
       child: Container(
         decoration: kNeon
@@ -691,19 +695,13 @@ class _PrivilegeBoardState extends State<_PrivilegeBoard> {
     return Container(
       width: double.infinity,
       height: 160.0,
-      margin: EdgeInsets.all(5.0),
-      padding: EdgeInsets.all(5.0),
+      margin: kNeon ? const EdgeInsets.all(P.s8) : EdgeInsets.all(5.0),
+      padding: kNeon ? const EdgeInsets.all(P.s8) : EdgeInsets.all(5.0),
       decoration: kNeon
           ? BoxDecoration(
-              borderRadius: BorderRadius.circular(18.0),
-              color: Colors.black.withOpacity(0.45),
-              border: Border.all(color: Colors.white.withOpacity(0.08)),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.black.withOpacity(0.5),
-                    blurRadius: 24,
-                    offset: const Offset(0, 12)),
-              ],
+              borderRadius: BorderRadius.circular(P.rCard),
+              color: Glass.surface,
+              border: Border.all(color: Glass.edge()),
             )
           : BoxDecoration(
         borderRadius: BorderRadius.circular(10.0),

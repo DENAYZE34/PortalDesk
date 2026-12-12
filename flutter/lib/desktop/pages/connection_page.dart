@@ -325,13 +325,16 @@ class _ConnectionPageState extends State<ConnectionPage>
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         widget.leading!,
-                        const SizedBox(height: 10),
+                        const SizedBox(height: P.s16),
                         _buildRemoteIDTextField(context),
+                        const SizedBox(height: P.s24),
                       ],
                     ),
                   ),
-                ).paddingOnly(top: 8, left: 12),
-              Expanded(child: PeerTabPage().paddingOnly(left: 4, top: 8)),
+                ).paddingOnly(top: P.s24, left: P.s24),
+              Expanded(
+                  child: PeerTabPage()
+                      .paddingOnly(left: P.s24, top: P.s24, right: P.s8)),
               const ConnectedDevicesPanel(),
             ],
           )),
@@ -403,29 +406,17 @@ class _ConnectionPageState extends State<ConnectionPage>
       child: _glassFrame(
         child: Column(
           children: [
-            getConnectionPageTitle(context, false).marginOnly(bottom: 15),
+            getConnectionPageTitle(context, false).marginOnly(bottom: P.s12),
             Container(
               decoration: kNeon
                   ? BoxDecoration(
-                      borderRadius: BorderRadius.circular(P.rCtl),
-                      color: Colors.black.withOpacity(0.3),
-                      border: Border.all(color: Colors.white.withOpacity(0.08)),
-                      boxShadow: const [
-                        BoxShadow(
-                            color: Color(0x80000000),
-                            blurRadius: 6,
-                            spreadRadius: -2,
-                            offset: Offset(0, 2)),
-                      ],
+                      borderRadius: BorderRadius.circular(P.rBtn),
+                      color: Glass.raised,
+                      border: Border.all(color: Glass.edge(0.12)),
                     )
                   : null,
-              padding: kNeon ? const EdgeInsets.only(left: 14) : EdgeInsets.zero,
               child: Row(
               children: [
-                if (kNeon) ...[
-                  PortalGlyph('globe', size: 16, color: Glass.muted),
-                  const SizedBox(width: 10),
-                ],
                 Expanded(
                     child: RawAutocomplete<Peer>(
                   optionsBuilder: (TextEditingValue textEditingValue) {
@@ -493,7 +484,7 @@ class _ConnectionPageState extends State<ConnectionPage>
                           style: TextStyle(
                             fontFamily: 'WorkSans',
                             fontSize: 20,
-                            height: 1.4,
+                            height: kNeon ? 28 / 20 : 1.4,
                             color: kNeon ? Glass.text : null,
                             fontWeight: kNeon ? FontWeight.w500 : null,
                           ),
@@ -512,8 +503,11 @@ class _ConnectionPageState extends State<ConnectionPage>
                               hintText: _idInputFocused.value
                                   ? null
                                   : translate('Enter Remote ID'),
-                              contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 15, vertical: 13)),
+                              contentPadding: kNeon
+                                  ? const EdgeInsets.symmetric(
+                                      horizontal: P.s16, vertical: P.s8)
+                                  : const EdgeInsets.symmetric(
+                                      horizontal: 15, vertical: 13)),
                           controller: fieldTextEditingController,
                           inputFormatters: [IDTextInputFormatter()],
                           onChanged: (v) {
@@ -599,9 +593,11 @@ class _ConnectionPageState extends State<ConnectionPage>
               padding: const EdgeInsets.only(top: P.s12),
               child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
                 kNeon
-                    ? GlassButton(
+                    ? PortalButton(
                         label: translate('Connect'),
                         icon: Icons.arrow_outward_rounded,
+                        primary: true,
+                        large: true,
                         onPressed: onConnect)
                     : SizedBox(
                         height: 28.0,
@@ -614,15 +610,15 @@ class _ConnectionPageState extends State<ConnectionPage>
                       ),
                 const SizedBox(width: 8),
                 Container(
-                  height: kNeon ? 38.0 : 28.0,
-                  width: kNeon ? 38.0 : 28.0,
+                  height: kNeon ? P.hBtn : 28.0,
+                  width: kNeon ? P.hBtn : 28.0,
                   decoration: BoxDecoration(
                     color: kNeon ? Glass.raised : null,
                     border: Border.all(
                         color: kNeon
                             ? Glass.edge()
                             : Theme.of(context).dividerColor),
-                    borderRadius: BorderRadius.circular(kNeon ? 99 : 8),
+                    borderRadius: BorderRadius.circular(kNeon ? P.rBtn : 8),
                     
                   ),
                   child: Center(
@@ -657,7 +653,7 @@ class _ConnectionPageState extends State<ConnectionPage>
                                       () => onConnect(isViewCamera: true)
                                     ),
                                     (
-                                      '${translate('Terminal')} (beta)',
+                                      translate('Terminal'),
                                       () => onConnect(isTerminal: true)
                                     ),
                                     // `connect` routes this through the

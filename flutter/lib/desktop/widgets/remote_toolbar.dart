@@ -18,6 +18,7 @@ import 'package:window_size/window_size.dart' as window_size;
 
 import '../../common.dart';
 import '../../mobile/neon_theme.dart';
+import '../../mobile/glass/glass.dart';
 import '../../models/model.dart';
 import '../../models/platform_model.dart';
 import '../../common/shared_state.dart';
@@ -347,9 +348,9 @@ class _ToolbarTheme {
 
   static double dividerSpaceToAction = isWindows ? 8 : 14;
 
-  static double menuBorderRadius = isWindows ? 5.0 : 7.0;
+  static double menuBorderRadius = isWindows ? (kNeon ? 12.0 : 5.0) : 7.0;
   static EdgeInsets menuPadding = isWindows
-      ? EdgeInsets.fromLTRB(4, 12, 4, 12)
+      ? (kNeon ? EdgeInsets.all(8) : EdgeInsets.fromLTRB(4, 12, 4, 12))
       : EdgeInsets.fromLTRB(6, 14, 6, 14);
   static const double menuButtonBorderRadius = 3.0;
 
@@ -856,7 +857,7 @@ class _RemoteToolbarState extends State<RemoteToolbar> {
     if (!isWeb) toolbarItems.add(_RecordMenu());
     toolbarItems.add(_CloseMenu(id: widget.id, ffi: widget.ffi));
     final toolbarBorderRadius =
-        BorderRadius.all(Radius.circular(kNeon ? 20.0 : 4.0));
+        BorderRadius.all(Radius.circular(kNeon ? 16.0 : 4.0));
     // innerAxis: how the toolbar icons themselves flow.
     // outerAxis: how the toolbar block and the handle stack against each other
     // (perpendicular to the dock edge, so the handle hangs off the interior face).
@@ -880,17 +881,14 @@ class _RemoteToolbarState extends State<RemoteToolbar> {
         decoration: kNeon
             ? BoxDecoration(
                 borderRadius: toolbarBorderRadius,
-                color: Colors.black.withOpacity(0.5),
-                border: Border.all(color: Colors.white.withOpacity(0.09)),
+                color: Glass.surface,
+                border: Border.all(color: Glass.edge(0.12)),
+                // One soft shadow only: the bar floats over the remote screen.
                 boxShadow: [
                   BoxShadow(
-                      color: Colors.black.withOpacity(0.55),
-                      blurRadius: 30,
-                      offset: const Offset(0, 14)),
-                  BoxShadow(
-                      color: Colors.white.withOpacity(0.06),
-                      blurRadius: 0,
-                      offset: const Offset(0, 1)),
+                      color: Colors.black.withOpacity(0.35),
+                      blurRadius: 16,
+                      offset: const Offset(0, 4)),
                 ],
               )
             : null,
@@ -2206,10 +2204,10 @@ class _RectValueThumbShape extends SliderComponentShape {
         : (min + value * (max - min)).round();
     final TextSpan span = TextSpan(
       text: '$displayValue$unit',
-      style: const TextStyle(
-        color: Colors.white,
+      style: TextStyle(
+        color: kNeon ? Glass.base : Colors.white,
         fontSize: 12,
-        fontWeight: FontWeight.w600,
+        fontWeight: kNeon ? FontWeight.w500 : FontWeight.w600,
       ),
     );
     final TextPainter tp = TextPainter(

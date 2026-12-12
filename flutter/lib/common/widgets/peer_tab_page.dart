@@ -25,6 +25,7 @@ import 'package:pull_down_button/pull_down_button.dart';
 import '../../common.dart';
 import '../../mobile/neon_theme.dart';
 import '../../mobile/glass/glass.dart';
+import '../../desktop/glass/portal_ui.dart' show P;
 import '../../models/platform_model.dart';
 
 class PeerTabPage extends StatefulWidget {
@@ -112,7 +113,7 @@ class _PeerTabPageState extends State<PeerTabPage>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Obx(() => SizedBox(
-              height: 32,
+              height: kPortalWin ? P.hCtl : 32,
               child: Container(
                 padding: stateGlobal.isPortrait.isTrue
                     ? EdgeInsets.symmetric(horizontal: 2)
@@ -131,6 +132,7 @@ class _PeerTabPageState extends State<PeerTabPage>
                 )),
               ),
             ).paddingOnly(right: stateGlobal.isPortrait.isTrue ? 0 : 12)),
+        if (kPortalWin) const SizedBox(height: P.s16),
         _createPeersView(),
       ],
     );
@@ -142,7 +144,8 @@ class _PeerTabPageState extends State<PeerTabPage>
           preferBelow: false,
           message: model.tabTooltip(t),
           child: InkWell(
-            borderRadius: BorderRadius.circular(18),
+            customBorder: kPortalWin ? const CircleBorder() : null,
+            borderRadius: kPortalWin ? null : BorderRadius.circular(18),
             onTap: isOptionFixed(kOptionPeerTabIndex)
                 ? null
                 : () async {
@@ -153,7 +156,9 @@ class _PeerTabPageState extends State<PeerTabPage>
             child: Container(
               width: 36,
               height: 36,
-              margin: const EdgeInsets.symmetric(horizontal: 3),
+              margin: kPortalWin
+                  ? const EdgeInsets.only(right: P.s8)
+                  : const EdgeInsets.symmetric(horizontal: 3),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: selected ? Glass.text : Glass.raised,
@@ -161,8 +166,12 @@ class _PeerTabPageState extends State<PeerTabPage>
               ),
               alignment: Alignment.center,
               child: Icon(model.tabIcon(t),
-                  size: 17,
-                  color: selected ? Colors.black : Colors.white.withOpacity(0.7)),
+                  size: kPortalWin ? 18 : 17,
+                  color: kPortalWin
+                      ? (selected ? Glass.base : Glass.soft)
+                      : (selected
+                          ? Colors.black
+                          : Colors.white.withOpacity(0.7))),
             ),
           ),
         );
@@ -172,7 +181,7 @@ class _PeerTabPageState extends State<PeerTabPage>
     final model = Provider.of<PeerTabModel>(context);
     if (kNeon) {
       return SizedBox(
-        height: 40,
+        height: kPortalWin ? P.hCtl : 40,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

@@ -26,6 +26,8 @@ import 'package:window_manager/window_manager.dart';
 
 import 'common.dart';
 import 'common/telegram_gate_screen.dart';
+import 'desktop/glass/portal_theme.dart';
+import 'mobile/neon_theme.dart';
 import 'consts.dart';
 import 'mobile/pages/home_page.dart';
 import 'mobile/pages/server_page.dart';
@@ -374,7 +376,7 @@ void _runApp(
       debugShowCheckedModeBanner: false,
       title: title,
       theme: MyTheme.lightTheme,
-      darkTheme: MyTheme.darkTheme,
+      darkTheme: _portalDarkTheme(),
       themeMode: themeMode,
       home: home,
       localizationsDelegates: const [
@@ -440,6 +442,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.window.onPlatformBrightnessChanged = () {
+      if (kPortalWin) return;
       final userPreference = MyTheme.getThemeModePreference();
       if (userPreference != ThemeMode.system) return;
       WidgetsBinding.instance.handlePlatformBrightnessChanged();
@@ -511,7 +514,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
               ? '${bind.mainGetAppNameSync()} Web Client V2 (Preview)'
               : bind.mainGetAppNameSync(),
           theme: MyTheme.lightTheme,
-          darkTheme: MyTheme.darkTheme,
+          darkTheme: _portalDarkTheme(),
           themeMode: MyTheme.currentThemeMode(),
           home: isWeb
               ? WebHomePage()
@@ -608,3 +611,8 @@ Widget keyListenerBuilder(BuildContext context, Widget? child) {
     },
   );
 }
+
+// Windows only: dialogs, menus and stock controls on the graphite tokens.
+ThemeData _portalDarkTheme() => kPortalWin
+    ? portalDesktopTheme(MyTheme.darkTheme)
+    : MyTheme.darkTheme;

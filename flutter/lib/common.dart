@@ -648,6 +648,8 @@ class MyTheme {
   }
 
   static ThemeMode currentThemeMode() {
+    // Windows has one look: the graphite design has no light variant.
+    if (isWindows && kNeon) return ThemeMode.dark;
     final preference = getThemeModePreference();
     if (preference == ThemeMode.system) {
       if (WidgetsBinding.instance.platformDispatcher.platformBrightness ==

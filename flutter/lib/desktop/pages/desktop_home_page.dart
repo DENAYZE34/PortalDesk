@@ -281,46 +281,37 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         final showOneTime = model.approveMode != 'click' &&
             model.verificationMethod != kUsePermanentPassword;
         return Container(
-          width: 296,
-          margin: const EdgeInsets.only(right: 16),
           child: GlassCard(
             radius: P.rCard,
             strength: 1.2,
             liquid: true,
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(P.s20),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 Expanded(
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Этот компьютер',
-                            style: TextStyle(
-                                color: Glass.text,
-                                fontSize: 17,
-                                fontWeight: FontWeight.w500)),
-                        const SizedBox(height: 2),
+                        const Text('Этот компьютер', style: P.title),
+                        const SizedBox(height: P.s4),
                         Row(children: [
                           StatusDot(
                               color: svcStopped.value ? Glass.warn : Glass.ok),
-                          const SizedBox(width: 6),
+                          const SizedBox(width: P.s8),
                           Text(
                               svcStopped.value
-                                  ? 'служба остановлена'
-                                  : 'доступен для подключения',
-                              style: const TextStyle(
-                                  color: Glass.soft, fontSize: 12)),
+                                  ? 'Служба остановлена'
+                                  : 'Доступен для подключения',
+                              style: P.caption),
                         ]),
                       ]),
                 ),
                 _glassIconButton(Icons.settings_rounded, translate('Settings'),
                     DesktopTabPage.onAddSetting),
               ]),
-              const SizedBox(height: 12),
+              const SizedBox(height: P.s16),
               Row(children: [
-                const Text('ID',
-                    style: TextStyle(
-                        color: Glass.muted, fontSize: 12)),
+                const Text('ID', style: P.overline),
                 const Spacer(),
                 _glassIconButton(Icons.content_copy_rounded, translate('Copy'), () {
                   Clipboard.setData(ClipboardData(text: model.serverId.text));
@@ -345,13 +336,11 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                   style: P.id,
                 ).workaroundFreezeLinuxMint(),
               ),
-              const SizedBox(height: 10),
-              Divider(color: Colors.white.withOpacity(0.08), height: 1),
-              const SizedBox(height: 10),
+              const SizedBox(height: P.s12),
+              Divider(color: Glass.edge(), height: 1),
+              const SizedBox(height: P.s12),
               Row(children: [
-                Text(translate('One-time Password'),
-                    style: const TextStyle(
-                        color: Glass.muted, fontSize: 12)),
+                Text(translate('One-time Password'), style: P.overline),
                 const Spacer(),
                 if (showOneTime)
                   _glassIconButton(Icons.refresh_rounded,
@@ -380,18 +369,16 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                             focusedBorder: InputBorder.none,
                             filled: false,
                             isDense: true,
-                            contentPadding: EdgeInsets.only(top: 2)),
-                        style: const TextStyle(
-                            color: Glass.text,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w500),
+                            contentPadding: EdgeInsets.zero),
+                        style: P.subhead.copyWith(
+                            fontFeatures: const [FontFeature.tabularFigures()]),
                       ).workaroundFreezeLinuxMint()
                     : const Padding(
-                        padding: EdgeInsets.only(top: 4),
-                        child: Text('используется постоянный пароль',
-                            style: TextStyle(color: Glass.soft, fontSize: 14))),
+                        padding: EdgeInsets.only(top: P.s4),
+                        child: Text('Используется постоянный пароль',
+                            style: P.body)),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: P.s16),
               Obx(() => buildHelpCards(stateGlobal.updateUrl.value, embedded: true)),
             ]),
           ),
@@ -410,49 +397,41 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               child: Text(title.isEmpty ? '' : translate(title),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      color: Glass.text,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500))),
+                  style: P.bodyStrong)),
           if (closeButton)
             PortalIconButton(
                 icon: Icons.close_rounded, tip: translate('Close'), onTap: onClose, size: 24),
         ]),
         if (content.isNotEmpty) ...[
-          const SizedBox(height: 4),
-          Padding(
-              padding: const EdgeInsets.only(right: 4),
-              child: Text(translate(content),
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      color: Glass.soft, fontSize: 11.5, height: 1.3))),
+          const SizedBox(height: P.s4),
+          Text(translate(content),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: P.caption),
         ],
         if (btnText.isNotEmpty) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: P.s12),
           Align(
               alignment: Alignment.centerLeft,
-              child: GlassButton(
+              child: PortalButton(
                   label: translate(btnText),
                   onPressed: onPressed,
-                  dense: true)),
+                  primary: true)),
         ],
         if (help != null && link != null) ...[
-          const SizedBox(height: 6),
+          const SizedBox(height: P.s8),
           InkWell(
               onTap: () async => await launchUrl(Uri.parse(link)),
               child: Text(translate(help),
-                  style: const TextStyle(
-                      color: Colors.white,
-                      decoration: TextDecoration.underline,
-                      fontSize: 11))),
+                  style: P.caption.copyWith(
+                      color: Glass.text,
+                      decoration: TextDecoration.underline))),
         ],
       ]);
     if (embedded) {
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const SizedBox(height: 4),
-        Divider(color: Colors.white.withOpacity(0.08), height: 1),
-        const SizedBox(height: 10),
+        Divider(color: Glass.edge(), height: 1),
+        const SizedBox(height: P.s16),
         body,
       ]);
     }
@@ -462,7 +441,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         radius: P.rTile,
         strength: 1.1,
         liquid: true,
-        padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+        padding: const EdgeInsets.all(P.s16),
         child: body,
       ),
     );

@@ -312,7 +312,7 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
       backgroundColor: Colors.transparent,
       body: _buildBlockRow(children: <Widget>[
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 20, 0, 20),
+          padding: const EdgeInsets.fromLTRB(P.s24, P.s24, 0, P.s24),
           child: Obx(() => PortalSideNav(
                 items: [
                   for (final t in tabs)
@@ -329,10 +329,13 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
               )),
         ),
         Expanded(
-          child: PageView(
-            controller: controller,
-            physics: const NeverScrollableScrollPhysics(),
-            children: _children(),
+          child: Padding(
+            padding: const EdgeInsets.only(top: P.s16),
+            child: PageView(
+              controller: controller,
+              physics: const NeverScrollableScrollPhysics(),
+              children: _children(),
+            ),
           ),
         ),
       ]),
@@ -488,7 +491,7 @@ class _GeneralState extends State<_General> {
       controller: scrollController,
       children: [
         if (!isWeb) service(),
-        theme(),
+        if (!(isWindows && kNeon)) theme(),
         _Card(title: 'Language', children: [language()]),
         if (!isWeb) hwcodec(),
         if (!isWeb) audio(context),
@@ -2737,12 +2740,12 @@ Widget _Card(
   if (kNeon) {
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 780),
+        constraints: const BoxConstraints(maxWidth: P.settingsMax),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 7, 20, 7),
+          padding: const EdgeInsets.symmetric(
+              horizontal: P.s24, vertical: P.s8),
           child: PortalSection(
             title: translate(title),
-            icon: _sectionIcon(title),
             trailing: title_suffix,
             children: children,
           ),
@@ -2876,16 +2879,12 @@ Widget _Radio<T>(BuildContext context,
         }
       : null;
   if (kNeon) {
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: PortalChoiceRow<T>(
-          options: [(value, translate(label))],
-          value: groupValue,
-          onChanged: onChanged,
-        ),
-      ),
+    return PortalRow(
+      label: translate(label),
+      enabled: onChanged != null,
+      onTap: onChanged == null ? null : () => onChanged(value),
+      trailing: PortalRadioMark(
+          selected: value == groupValue, enabled: onChanged != null),
     );
   }
   return GestureDetector(
@@ -3157,9 +3156,10 @@ Widget _lock(
       offstage: !locked,
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 780),
+          constraints: const BoxConstraints(maxWidth: P.settingsMax),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 7, 20, 7),
+            padding: const EdgeInsets.symmetric(
+                horizontal: P.s24, vertical: P.s8),
             child: Align(
               alignment: Alignment.centerLeft,
               child: PortalButton(
@@ -3564,33 +3564,6 @@ class _PairingCardState extends State<_PairingCard> {
       ]),
     ]);
   }
-}
-
-Object _sectionIcon(String title) {
-  final t = title.toLowerCase();
-  if (t.contains('theme') || t.contains('language') || t.contains('display')) {
-    return 'palette';
-  }
-  if (t.contains('service') || t.contains('permission')) {
-    return 'power';
-  }
-  if (t.contains('password') || t.contains('security') || t.contains('access')) {
-    return 'lock';
-  }
-  if (t.contains('network') || t.contains('server') || t.contains('proxy')) {
-    return 'globe';
-  }
-  if (t.contains('codec') || t.contains('hardware') || t.contains('quality')) {
-    return 'gauge';
-  }
-  if (t.contains('audio') || t.contains('sound')) return 'volume';
-  if (t.contains('clipboard') || t.contains('file')) {
-    return 'folder';
-  }
-  if (t.contains('account')) return 'user';
-  if (t.contains('print')) return 'printer';
-  if (t.contains('about') || t.contains('version')) return 'info';
-  return 'sliders';
 }
 
 Object _tabGlyph(SettingsTabKey key) {

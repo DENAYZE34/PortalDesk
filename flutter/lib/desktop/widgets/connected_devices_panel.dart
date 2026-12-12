@@ -15,11 +15,9 @@ import '../../common.dart';
 import '../../consts.dart';
 import '../../models/platform_model.dart';
 import '../../utils/multi_window_manager.dart';
+import '../glass/portal_ui.dart';
+import '../../mobile/glass/glass.dart';
 
-const _bg = Color(0xFF121214);
-const _fg = Color(0xFFF2F2F2);
-const _border = Color(0x1AFFFFFF);
-const _ok = Color(0xFF34D399);
 
 class ConnectedDevice {
   final String peerId;
@@ -84,22 +82,20 @@ class _ConnectedDevicesPanelState extends State<ConnectedDevicesPanel> {
       final devices = ConnectedDevicesModel.instance.devices;
       if (devices.isEmpty) return const SizedBox.shrink();
       return Container(
-        width: 220,
-        margin: const EdgeInsets.fromLTRB(0, 8, 12, 8),
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        width: 224,
+        margin: const EdgeInsets.fromLTRB(P.s8, P.s24, P.s24, P.s24),
+        padding: const EdgeInsets.all(P.s16),
         decoration: BoxDecoration(
-          color: _bg,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _border),
+          color: Glass.surface,
+          borderRadius: BorderRadius.circular(P.rCard),
+          border: Border.all(color: Glass.edge()),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Подключения (${devices.length})',
-                style: const TextStyle(
-                    color: _fg, fontSize: 13, fontWeight: FontWeight.w500)),
-            const SizedBox(height: 10),
+            Text('Подключения · ${devices.length}', style: P.bodyStrong),
+            const SizedBox(height: P.s8),
             for (final d in devices) _deviceTile(d),
           ],
         ),
@@ -112,21 +108,18 @@ class _ConnectedDevicesPanelState extends State<ConnectedDevicesPanel> {
     final label = alias.isNotEmpty ? alias : d.peerId;
     return InkWell(
       onTap: () => windowOnTop(d.windowId),
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(P.rCtl),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
+        padding: const EdgeInsets.symmetric(vertical: P.s8),
         child: Row(
           children: [
-            const DecoratedBox(
-              decoration: BoxDecoration(shape: BoxShape.circle, color: _ok),
-              child: SizedBox(width: 7, height: 7),
-            ),
-            const SizedBox(width: 8),
+            const StatusDot(color: Glass.ok),
+            const SizedBox(width: P.s8),
             Expanded(
               child: Text(label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: _fg, fontSize: 12.5)),
+                  style: P.body),
             ),
           ],
         ),

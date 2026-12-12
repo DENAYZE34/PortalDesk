@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../common.dart';
+import '../../desktop/glass/portal_ui.dart' show P;
+import '../../mobile/neon_theme.dart';
 
 Widget getConnectionPageTitle(BuildContext context, bool isWeb) {
   return Row(
@@ -13,10 +15,12 @@ Widget getConnectionPageTitle(BuildContext context, bool isWeb) {
           AutoSizeText(
             translate('Control Remote Desktop'),
             maxLines: 1,
-            style: Theme.of(context)
-                .textTheme
-                .titleLarge
-                ?.merge(TextStyle(height: 1)),
+            style: kPortalWin
+                ? P.title
+                : Theme.of(context)
+                    .textTheme
+                    .titleLarge
+                    ?.merge(TextStyle(height: 1)),
           ).marginOnly(right: 4),
           Tooltip(
             waitDuration: Duration(milliseconds: 300),

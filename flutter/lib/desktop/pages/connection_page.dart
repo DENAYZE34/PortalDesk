@@ -593,12 +593,13 @@ class _ConnectionPageState extends State<ConnectionPage>
               padding: const EdgeInsets.only(top: P.s12),
               child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
                 kNeon
-                    ? PortalButton(
-                        label: translate('Connect'),
-                        icon: Icons.arrow_outward_rounded,
-                        primary: true,
-                        large: true,
-                        onPressed: onConnect)
+                    ? Expanded(
+                        child: PortalButton(
+                            label: translate('Connect'),
+                            icon: Icons.arrow_outward_rounded,
+                            primary: true,
+                            large: true,
+                            onPressed: onConnect))
                     : SizedBox(
                         height: 28.0,
                         child: ElevatedButton(

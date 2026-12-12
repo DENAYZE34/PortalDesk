@@ -422,7 +422,7 @@ class PortalButton extends StatelessWidget {
           height: h,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: large ? P.s24 : P.s16),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
+            child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
               if (icon != null) ...[
                 PortalGlyph(icon, size: 18, color: fg),
                 const SizedBox(width: P.s8)

@@ -378,7 +378,6 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                         child: Text('Используется постоянный пароль',
                             style: P.body)),
               ),
-              const SizedBox(height: P.s16),
               Obx(() => buildHelpCards(stateGlobal.updateUrl.value, embedded: true)),
             ]),
           ),
@@ -430,6 +429,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       ]);
     if (embedded) {
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const SizedBox(height: P.s16),
         Divider(color: Glass.edge(), height: 1),
         const SizedBox(height: P.s16),
         body,
